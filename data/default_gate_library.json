@@ -1,0 +1,49 @@
+{
+    "AND": {
+        "intrinsic": 1.0,
+        "slew_factor": 0.4,
+        "load_factor": 0.3
+    },
+
+    "OR": {
+        "intrinsic": 1.0,
+        "slew_factor": 0.3,
+        "load_factor": 0.2
+    },
+
+    "XOR": {
+        "intrinsic": 2.0,
+        "slew_factor": 0.5,
+        "load_factor": 0.4
+    },
+
+    "NAND": {
+        "intrinsic": 1.2,
+        "slew_factor": 0.4,
+        "load_factor": 0.3
+    },
+
+    "NOR": {
+        "intrinsic": 1.5,
+        "slew_factor": 0.5,
+        "load_factor": 0.3
+    },
+
+    "XNOR": {
+        "intrinsic": 2.2,
+        "slew_factor": 0.6,
+        "load_factor": 0.4
+    },
+
+    "NOT": {
+        "intrinsic": 0.5,
+        "slew_factor": 0.2,
+        "load_factor": 0.1
+    },
+
+    "BUF": {
+        "intrinsic": 0.5,
+        "slew_factor": 0.2,
+        "load_factor": 0.1
+    }
+}

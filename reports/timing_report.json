@@ -1,0 +1,74 @@
+[
+    {
+        "gate": "G1",
+        "type": "NAND",
+        "arrival": 10.2,
+        "slack": 9.8
+    },
+    {
+        "gate": "G2",
+        "type": "NAND",
+        "arrival": 5.9,
+        "slack": 993.1
+    },
+    {
+        "gate": "G3",
+        "type": "NOR",
+        "arrival": 7.7,
+        "slack": 991.3
+    },
+    {
+        "gate": "G4",
+        "type": "XNOR",
+        "arrival": 10.3,
+        "slack": 988.7
+    },
+    {
+        "gate": "G5",
+        "type": "AND",
+        "arrival": 11.600000000000001,
+        "slack": -1.6000000000000014
+    },
+    {
+        "gate": "G6",
+        "type": "OR",
+        "arrival": 1.2,
+        "slack": 997.8
+    },
+    {
+        "gate": "G7",
+        "type": "XOR",
+        "arrival": 4.4,
+        "slack": 994.6
+    },
+    {
+        "gate": "G8",
+        "type": "OR",
+        "arrival": 5.6000000000000005,
+        "slack": 993.4
+    },
+    {
+        "gate": "G9",
+        "type": "NAND",
+        "arrival": 5.9,
+        "slack": 993.1
+    },
+    {
+        "gate": "G10",
+        "type": "AND",
+        "arrival": 7.2,
+        "slack": 991.8
+    },
+    {
+        "gate": "G11",
+        "type": "NAND",
+        "arrival": 8.7,
+        "slack": 990.3
+    },
+    {
+        "gate": "G12",
+        "type": "NAND",
+        "arrival": 2.5,
+        "slack": 996.5
+    }
+]

@@ -1,0 +1,5 @@
+
+read_verilog complex.v
+proc
+opt
+write_verilog synthesized_netlist.v

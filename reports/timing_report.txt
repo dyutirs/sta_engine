@@ -1,0 +1,62 @@
+STATIC TIMING ANALYSIS REPORT
+
+G1
+Type: NAND
+Arrival: 10.2 ns
+Slack: 9.8 ns
+
+G2
+Type: NAND
+Arrival: 5.9 ns
+Slack: 993.1 ns
+
+G3
+Type: NOR
+Arrival: 7.7 ns
+Slack: 991.3 ns
+
+G4
+Type: XNOR
+Arrival: 10.3 ns
+Slack: 988.7 ns
+
+G5
+Type: AND
+Arrival: 11.600000000000001 ns
+Slack: -1.6000000000000014 ns
+
+G6
+Type: OR
+Arrival: 1.2 ns
+Slack: 997.8 ns
+
+G7
+Type: XOR
+Arrival: 4.4 ns
+Slack: 994.6 ns
+
+G8
+Type: OR
+Arrival: 5.6000000000000005 ns
+Slack: 993.4 ns
+
+G9
+Type: NAND
+Arrival: 5.9 ns
+Slack: 993.1 ns
+
+G10
+Type: AND
+Arrival: 7.2 ns
+Slack: 991.8 ns
+
+G11
+Type: NAND
+Arrival: 8.7 ns
+Slack: 990.3 ns
+
+G12
+Type: NAND
+Arrival: 2.5 ns
+Slack: 996.5 ns
+
