@@ -1,0 +1,163 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 850px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "orange", "font": {"color": "white"}, "id": "G1", "label": "G1", "shape": "box", "size": 25, "title": "Gate: G1\nType: NAND\nDelay: 1.5 ns\nArrival: 10.2 ns\nSlack: 9.8 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "_05_", "label": "_05_", "shape": "dot", "size": 20, "title": "Signal: _05_\nArrival: 8.7 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "_06_", "label": "_06_", "shape": "dot", "size": 20, "title": "Signal: _06_\nArrival: 2.5 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "y2", "label": "y2", "shape": "dot", "size": 20, "title": "Signal: y2\nArrival: 10.2 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G2", "label": "G2", "shape": "box", "size": 25, "title": "Gate: G2\nType: NAND\nDelay: 1.5 ns\nArrival: 5.9 ns\nSlack: 993.1 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "_01_", "label": "_01_", "shape": "dot", "size": 20, "title": "Signal: _01_\nArrival: 4.4 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "_07_", "label": "_07_", "shape": "dot", "size": 20, "title": "Signal: _07_\nArrival: 5.9 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G3", "label": "G3", "shape": "box", "size": 25, "title": "Gate: G3\nType: NOR\nDelay: 1.8 ns\nArrival: 7.7 ns\nSlack: 991.3 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "g", "label": "g", "shape": "dot", "size": 20, "title": "Signal: g\nArrival: 1 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "_08_", "label": "_08_", "shape": "dot", "size": 20, "title": "Signal: _08_\nArrival: 7.7 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G4", "label": "G4", "shape": "box", "size": 25, "title": "Gate: G4\nType: XNOR\nDelay: 2.6 ns\nArrival: 10.3 ns\nSlack: 988.7 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "_04_", "label": "_04_", "shape": "dot", "size": 20, "title": "Signal: _04_\nArrival: 7.2 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "_09_", "label": "_09_", "shape": "dot", "size": 20, "title": "Signal: _09_\nArrival: 10.3 ns"}, {"color": "red", "font": {"color": "white"}, "id": "G5", "label": "G5", "shape": "box", "size": 25, "title": "Gate: G5\nType: AND\nDelay: 1.3 ns\nArrival: 11.600000000000001 ns\nSlack: -1.6000000000000014 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "_00_", "label": "_00_", "shape": "dot", "size": 20, "title": "Signal: _00_\nArrival: 1.2 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "y1", "label": "y1", "shape": "dot", "size": 20, "title": "Signal: y1\nArrival: 11.600000000000001 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G6", "label": "G6", "shape": "box", "size": 25, "title": "Gate: G6\nType: OR\nDelay: 1.2 ns\nArrival: 1.2 ns\nSlack: 997.8 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "e", "label": "e", "shape": "dot", "size": 20, "title": "Signal: e\nArrival: 0 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "f", "label": "f", "shape": "dot", "size": 20, "title": "Signal: f\nArrival: 0 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G7", "label": "G7", "shape": "box", "size": 25, "title": "Gate: G7\nType: XOR\nDelay: 2.4 ns\nArrival: 4.4 ns\nSlack: 994.6 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "c", "label": "c", "shape": "dot", "size": 20, "title": "Signal: c\nArrival: 2 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "d", "label": "d", "shape": "dot", "size": 20, "title": "Signal: d\nArrival: 1 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G8", "label": "G8", "shape": "box", "size": 25, "title": "Gate: G8\nType: OR\nDelay: 1.2 ns\nArrival: 5.6000000000000005 ns\nSlack: 993.4 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "_02_", "label": "_02_", "shape": "dot", "size": 20, "title": "Signal: _02_\nArrival: 5.6000000000000005 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G9", "label": "G9", "shape": "box", "size": 25, "title": "Gate: G9\nType: NAND\nDelay: 1.5 ns\nArrival: 5.9 ns\nSlack: 993.1 ns"}, {"color": "lightgreen", "font": {"color": "white"}, "id": "_03_", "label": "_03_", "shape": "dot", "size": 20, "title": "Signal: _03_\nArrival: 5.9 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G10", "label": "G10", "shape": "box", "size": 25, "title": "Gate: G10\nType: AND\nDelay: 1.3 ns\nArrival: 7.2 ns\nSlack: 991.8 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "h", "label": "h", "shape": "dot", "size": 20, "title": "Signal: h\nArrival: 2 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G11", "label": "G11", "shape": "box", "size": 25, "title": "Gate: G11\nType: NAND\nDelay: 1.5 ns\nArrival: 8.7 ns\nSlack: 990.3 ns"}, {"color": "orange", "font": {"color": "white"}, "id": "G12", "label": "G12", "shape": "box", "size": 25, "title": "Gate: G12\nType: NAND\nDelay: 1.5 ns\nArrival: 2.5 ns\nSlack: 996.5 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "a", "label": "a", "shape": "dot", "size": 20, "title": "Signal: a\nArrival: 1 ns"}, {"color": "lightblue", "font": {"color": "white"}, "id": "b", "label": "b", "shape": "dot", "size": 20, "title": "Signal: b\nArrival: 0 ns"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "_05_", "to": "G1"}, {"arrows": "to", "from": "_06_", "to": "G1"}, {"arrows": "to", "from": "G1", "to": "y2"}, {"arrows": "to", "from": "_01_", "to": "G2"}, {"arrows": "to", "from": "_06_", "to": "G2"}, {"arrows": "to", "from": "G2", "to": "_07_"}, {"arrows": "to", "from": "g", "to": "G3"}, {"arrows": "to", "from": "_07_", "to": "G3"}, {"arrows": "to", "from": "G3", "to": "_08_"}, {"arrows": "to", "from": "_04_", "to": "G4"}, {"arrows": "to", "from": "_08_", "to": "G4"}, {"arrows": "to", "from": "G4", "to": "_09_"}, {"arrows": "to", "from": "_00_", "to": "G5"}, {"arrows": "to", "from": "_09_", "to": "G5"}, {"arrows": "to", "from": "G5", "to": "y1"}, {"arrows": "to", "from": "e", "to": "G6"}, {"arrows": "to", "from": "f", "to": "G6"}, {"arrows": "to", "from": "G6", "to": "_00_"}, {"arrows": "to", "from": "c", "to": "G7"}, {"arrows": "to", "from": "d", "to": "G7"}, {"arrows": "to", "from": "G7", "to": "_01_"}, {"arrows": "to", "from": "_00_", "to": "G8"}, {"arrows": "to", "from": "_01_", "to": "G8"}, {"arrows": "to", "from": "G8", "to": "_02_"}, {"arrows": "to", "from": "_00_", "to": "G9"}, {"arrows": "to", "from": "_01_", "to": "G9"}, {"arrows": "to", "from": "G9", "to": "_03_"}, {"arrows": "to", "from": "h", "to": "G10"}, {"arrows": "to", "from": "_03_", "to": "G10"}, {"arrows": "to", "from": "G10", "to": "_04_"}, {"arrows": "to", "from": "_02_", "to": "G11"}, {"arrows": "to", "from": "_04_", "to": "G11"}, {"arrows": "to", "from": "G11", "to": "_05_"}, {"arrows": "to", "from": "a", "to": "G12"}, {"arrows": "to", "from": "b", "to": "G12"}, {"arrows": "to", "from": "G12", "to": "_06_"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "barnesHut": {
+            "avoidOverlap": 0,
+            "centralGravity": 0.3,
+            "damping": 0.09,
+            "gravitationalConstant": -3000,
+            "springConstant": 0.05,
+            "springLength": 150
+        },
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
